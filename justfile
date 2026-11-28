@@ -17,7 +17,7 @@ file-size:
     python3 scripts/check-file-size.py
 
 # the full local gate; CI runs the same checks
-check: lint file-size test
+check: lint file-size test tests-changed
 
 # unit tests + end-to-end on a private D-Bus
 test:
@@ -26,3 +26,7 @@ test:
 # install (Arch: pacman package; elsewhere ~/.local)
 install:
     ./install.sh
+
+# a change to production code comes with a test (see AGENTS.md)
+tests-changed base="origin/main":
+    python3 scripts/require-tests.py {{base}}

@@ -29,6 +29,11 @@ just check   # rustfmt, clippy -D warnings, shellcheck, the file-size gate, then
 
 ## Testing
 
+Every feature and fix starts with a failing test: write the test, run it and see it fail, then change the
+code until it passes. CI (`scripts/require-tests.py`) fails a pull request that changes production code
+without changing a test; for a change that cannot have one (a pure move, a comment), write
+`[skip-tests: <reason>]` in the pull request description.
+
 `tests/run.sh` runs the daemon's unit tests, a smoke test on a private D-Bus with a fake onedrive, and the Dolphin plugin check. No real account is ever involved. Add or update tests with every behaviour change; say in the pull request why
 something cannot be tested.
 
