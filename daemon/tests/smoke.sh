@@ -45,6 +45,14 @@ call State | grep -qE "$(status $acct paused)" || fail "timed pause not shown"
 wait_for "$(status $acct synced)" # auto-resume after 2s
 
 call Pause nobody 0 >/dev/null 2>&1 && fail "unknown account accepted"
+call Resume nobody >/dev/null 2>&1 && fail "resume of unknown account accepted"
+call SignIn nobody >/dev/null 2>&1 && fail "sign-in of unknown account accepted"
+call Folders nobody >/dev/null 2>&1 && fail "folders of unknown account accepted"
+runs=$(grep -c "^args: --monitor --confdir $A$" "$FAKE_LOG")
+call Resume "$acct" >/dev/null # already running: must not start a second onedrive
+sleep 0.5
+[[ $(grep -c "^args: --monitor --confdir $A$" "$FAKE_LOG") == "$runs" ]] || fail "resume of a running account started another onedrive"
+call State | grep -qE "$(status $acct synced)" || fail "resume of a running account changed its status"
 
 # --- crash: stopped, restarted on its own after the first backoff step (10s)
 touch "$tmp/crash"
