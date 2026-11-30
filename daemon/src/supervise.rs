@@ -22,6 +22,8 @@ pub(crate) fn onedrive() -> Command {
     Command::new(std::env::var_os("ONEDRIVE_BIN").unwrap_or_else(|| "onedrive".into()))
 }
 
+// SAFETY: kill(2) with a pid this daemon spawned and a constant signal; no memory is involved.
+#[allow(unsafe_code)]
 pub(crate) fn terminate(pid: u32) {
     // SIGTERM only: onedrive finishes its current step and closes its database cleanly.
     unsafe { libc::kill(pid as libc::pid_t, libc::SIGTERM) };
