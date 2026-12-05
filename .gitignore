@@ -3,3 +3,4 @@ app/build*/
 dolphin/build/
 packaging/arch/*/
 packaging/arch/*.pkg.tar.*
+__pycache__/
