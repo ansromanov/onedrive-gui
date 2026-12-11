@@ -1,0 +1,3 @@
+# SC2337 (new in recent shellcheck): `cmd | grep -q` under pipefail can fail by SIGPIPE.
+# The tests and the installer use that idiom on short output; revisit when they are reworked.
+disable=SC2337
