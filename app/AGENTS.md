@@ -1,7 +1,7 @@
 # app
 
-Подробные общие правила находятся в [руководстве](../AGENT-GUIDE.md).
+See the [project guide](../AGENT-GUIDE.md).
 
 - `app/` (C++/Qt6/QML) — tray icon, flyout, settings, notifications; talks only to the daemon.
 
-Проверяй изменения командой из раздела Gate в руководстве. Для изменения поведения соблюдай правила тестирования проекта.
+Use the verification commands in the linked guide. Follow the project testing rules for behavior changes.
