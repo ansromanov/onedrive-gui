@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2 (2026-12-18)
+
+### Documentation
+- Распределить инструкции по подсистемам (#41)
+- Write agent instructions in English (#43)
+
 ## v0.1.1 (2026-12-05)
 
 ### Bug fixes
